@@ -1,0 +1,46 @@
+{
+  "episode": "synthetic_episode",
+  "model_path": "models/last.pt",
+  "segment_count": 3,
+  "grouping_semantic_pair_scores": [],
+  "segments": [
+    {
+      "segment_id": "seg_0001",
+      "start_ts": 1.0,
+      "end_ts": 3.0,
+      "text": "清晨的果园里，果实慢慢成熟",
+      "conf": 0.9812,
+      "frame_ids": [
+        "frame_000002",
+        "frame_000003",
+        "frame_000004"
+      ]
+    },
+    {
+      "segment_id": "seg_0002",
+      "start_ts": 3.5,
+      "end_ts": 6.0,
+      "text": "人们用不同的方法保存风味",
+      "conf": 0.9765,
+      "frame_ids": [
+        "frame_000007",
+        "frame_000008",
+        "frame_000009",
+        "frame_000010"
+      ]
+    },
+    {
+      "segment_id": "seg_0003",
+      "start_ts": 6.5,
+      "end_ts": 9.0,
+      "text": "这是一段用于展示输出结构的示例字幕",
+      "conf": 0.9901,
+      "frame_ids": [
+        "frame_000013",
+        "frame_000014",
+        "frame_000015",
+        "frame_000016"
+      ]
+    }
+  ]
+}

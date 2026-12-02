@@ -1,0 +1,30 @@
+{
+  "episode": "synthetic_episode",
+  "frame_count": 300,
+  "hit_frame_count": 96,
+  "group_count": 3,
+  "ocr_item_count": 3,
+  "durations_sec": {
+    "detect": 1.25,
+    "grouping": 0.01,
+    "ocr": 2.4,
+    "total": 3.66
+  },
+  "throughput": {
+    "frames_per_sec": 81.97,
+    "ocr_groups_per_sec": 0.82
+  },
+  "ocr_backend_summary": {
+    "primary_backend": "rapidocr",
+    "non_empty_text_items": 3,
+    "backend_counts": {
+      "rapidocr": 3
+    }
+  },
+  "dynamic_center_band": {
+    "enabled": true,
+    "activated": true,
+    "warmup_hits": 18,
+    "sample_count": 18
+  }
+}

@@ -1,0 +1,125 @@
+﻿project_root: ..
+dataset_root: data/episodes
+model_path: models/last.pt
+output_root: outputs
+device: auto
+
+image_size: 640
+confidence_threshold: 0.25
+iou_threshold: 0.50
+max_det: 10
+default_fps: 2.0
+detect_batch_size: 8
+frame_cache_size: 64
+
+geometry_filter:
+  min_area_ratio: 0.0008
+  max_area_ratio: 0.20
+  min_aspect_ratio: 1.5
+  max_aspect_ratio: 25.0
+  min_center_x_ratio: 0.08
+  max_center_x_ratio: 0.92
+  min_center_y_ratio: 0.45
+  max_center_y_ratio: 0.96
+  dynamic_center_enabled: true
+  dynamic_center_warmup_hits: 18
+  dynamic_center_min_conf: 0.84
+  dynamic_center_band_scale: 2.2
+
+grouping:
+  max_time_gap_sec: 1.0
+  max_hash_distance: 24
+  relaxed_hash_distance: 24
+  min_iou: 0.15
+  max_area_delta_ratio: 0.35
+  max_width_delta_ratio: 0.30
+  max_height_delta_ratio: 0.30
+  max_center_dx_ratio: 0.18
+  max_center_dy_ratio: 0.18
+  short_group_max_duration_sec: 0.5
+
+ocr:
+  enabled: true
+  backend: rapidocr
+  device: auto
+  lang: ch
+  use_angle_cls: false
+  drop_score: 0.5
+  crop_margin: 2
+  fallback_text: ''
+  save_fused_images: false
+  workers: 1
+  fusion_mode: median
+  pack_enabled: false
+  pack_max_items: 6
+  pack_gap_px: 24
+  pack_min_score: 0.5
+  save_packed_images: false
+  premerge_max_group_frames: 0
+  premerge_max_gap_sec: 0.0
+  premerge_max_area_delta_ratio: 0.12
+  premerge_max_width_delta_ratio: 0.10
+  premerge_max_height_delta_ratio: 0.10
+  premerge_max_center_dx_ratio: 0.06
+  premerge_max_center_dy_ratio: 0.06
+  premerge_max_hash_distance: 0
+  premerge_shared_min_score: 0.97
+  premerge_shared_require_non_empty: true
+  long_group_review_enabled: true
+  long_group_min_duration_sec: 3.0
+  long_group_min_frames: 6
+  long_group_hash_split_distance: 18
+  long_group_min_chunk_frames: 2
+  long_group_ocr_max_samples: 2
+  long_group_ocr_min_text_distance_ratio: 0.28
+  long_group_ocr_min_score: 0.5
+
+clean_merge:
+  enabled: true
+  neighbor_gap_sec: 0.5
+  max_edit_distance: 2
+  loose_merge_max_edit_distance: 4
+  semantic_similarity_threshold: 0.95
+  temporal_iou_min: 0.0
+  short_group_max_duration_sec: 0.5
+
+grouping_siamese:
+  enabled: false
+  backend: logreg
+  model_path: models/grouping_pair_model.json
+  device: auto
+  apply_decision: false
+  area_ratio_max: 0.05
+  min_duration_sec: 1.0
+  min_iou: 0.85
+  ambiguous_hash_min: 8
+  ambiguous_hash_max: 24
+  score_threshold: 0.82
+
+oversplit_postmerge:
+  enabled: false
+  max_time_gap_sec: 0.15
+  min_iou: 0.98
+  max_width_delta_ratio: 0.06
+  max_height_delta_ratio: 0.06
+  max_center_dx_ratio: 0.04
+  max_center_dy_ratio: 0.03
+  min_score_same: 0.98
+  max_pairs: 200
+
+kb_passage:
+  max_time_gap_sec: 2.0
+  immediate_merge_gap_sec: 0.2
+  min_topic_overlap: 0.22
+  short_text_time_gap_sec: 0.5
+  short_text_len: 6
+
+kb_topic_block:
+  backend: embedding_light
+  max_time_gap_sec: 2.0
+  min_topic_overlap: 0.08
+  min_embedding_similarity: 0.58
+  max_passage_duration_sec: 12.0
+  min_conf: 0.93
+  narrative_bridge_gap_sec: 1.2
+  narrative_min_text_len: 8
